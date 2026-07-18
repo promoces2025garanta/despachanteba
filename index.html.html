@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erick Ayala | Despachante Documentalista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1626;
+    --navy-2: #12233B;
+    --navy-3: #1B3151;
+    --yellow: #F4C500;
+    --yellow-dim: #B99400;
+    --ink: #EAF1FB;
+    --ink-dim: #9FB2C9;
+    --sky: #6FB8DE;
+    --white: #FFFFFF;
+    --danger: #E4572E;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--navy);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(111,184,222,0.25), transparent 60%),
+      linear-gradient(180deg, #0B1626 0%, #0E1D31 55%, #0B1626 100%);
+  }
+  .skyline{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height: 34vh;
+    min-height: 220px;
+    opacity: 0.9;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 0;
+    width:100%;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .pin-mark{
+    width:46px; height:46px; flex-shrink:0;
+  }
+  .brand-name{
+    font-size: 15px;
+    font-weight:600;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+  }
+  .brand-name b{ color: var(--yellow); font-weight:700; }
+
+  .hero-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding: 40px 0 60px;
+    gap: 22px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.12em;
+    color: var(--yellow);
+    background: rgba(244,197,0,0.08);
+    border: 1px solid rgba(244,197,0,0.35);
+    padding: 7px 14px 7px 10px;
+    border-radius: 100px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);}
+  h1.headline{
+    font-size: clamp(42px, 7vw, 84px);
+    line-height: 0.95;
+    font-weight: 700;
+    color: var(--white);
+    max-width: 780px;
+  }
+  h1.headline .accent{ color: var(--yellow); }
+  .sub{
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--ink-dim);
+    max-width: 520px;
+    line-height:1.5;
+  }
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top: 6px;
+  }
+  .btn-primary{
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight:700;
+    font-size:16px;
+    padding: 16px 30px;
+    border-radius: 10px;
+    border:none;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    box-shadow: 0 8px 24px -8px rgba(244,197,0,0.5);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px -8px rgba(244,197,0,0.6); }
+  .hero-note{
+    font-size:13px;
+    color: var(--ink-dim);
+  }
+
+  /* ---------- SKYLINE SVG ---------- */
+  .skyline svg{ width:100%; height:100%; display:block; }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    border-top: 1px solid rgba(159,178,201,0.15);
+    border-bottom: 1px solid rgba(159,178,201,0.15);
+    background: var(--navy-2);
+  }
+  .trust-inner{
+    max-width: 1080px;
+    margin:0 auto;
+    padding: 22px 24px;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 20px 40px;
+    justify-content: space-between;
+  }
+  .trust-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color: var(--ink-dim);
+    font-weight:500;
+  }
+  .trust-item svg{ flex-shrink:0; }
+
+  /* ---------- FORM SECTION ---------- */
+  .form-section{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 90px 24px 120px;
+  }
+  .form-head{
+    text-align:center;
+    margin-bottom: 44px;
+  }
+  .form-head .tag{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.12em;
+    color: var(--sky);
+    margin-bottom:10px;
+    display:block;
+  }
+  .form-head h2{
+    font-size: clamp(30px, 4vw, 44px);
+    color: var(--white);
+    font-weight:700;
+    margin-bottom: 10px;
+  }
+  .form-head p{
+    color: var(--ink-dim);
+    font-size:15px;
+  }
+
+  .card{
+    background: var(--navy-2);
+    border: 1px solid rgba(159,178,201,0.15);
+    border-radius: 18px;
+    padding: 8px;
+  }
+  .step{
+    display:flex;
+    gap:16px;
+    padding: 22px 18px;
+    border-bottom: 1px solid rgba(159,178,201,0.1);
+  }
+  .step:last-of-type{ border-bottom:none; }
+  .pin-num{
+    flex-shrink:0;
+    width:34px; height:34px;
+    position:relative;
+  }
+  .pin-num svg{ width:100%; height:100%; }
+  .pin-num span{
+    position:absolute;
+    top:6px; left:0; right:0;
+    text-align:center;
+    font-size:13px;
+    font-weight:700;
+    color: var(--navy);
+    font-family:'Barlow Condensed', sans-serif;
+  }
+  .step-body{ flex:1; }
+  label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .opt{
+    border: 1px solid rgba(159,178,201,0.3);
+    background: transparent;
+    color: var(--ink-dim);
+    font-family:'Work Sans', sans-serif;
+    font-size: 14px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor:pointer;
+    transition: all .12s ease;
+  }
+  .opt:hover{ border-color: var(--sky); color: var(--ink); }
+  .opt.selected{
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--navy);
+    font-weight:600;
+  }
+  input[type=text], input[type=tel]{
+    width:100%;
+    background: var(--navy);
+    border: 1px solid rgba(159,178,201,0.3);
+    color: var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    outline:none;
+  }
+  input::placeholder{ color: rgba(159,178,201,0.5); }
+  input:focus{ border-color: var(--sky); }
+
+  .submit-wrap{
+    padding: 20px 18px 22px;
+  }
+  .btn-submit{
+    width:100%;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight:700;
+    font-size:16px;
+    padding: 16px;
+    border-radius: 10px;
+    border:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn-submit:hover{ transform: translateY(-2px); }
+  .btn-submit:disabled{ opacity:0.45; cursor:not-allowed; transform:none; }
+  .submit-note{
+    text-align:center;
+    font-size:12.5px;
+    color: var(--ink-dim);
+    margin-top:12px;
+  }
+  .error-msg{
+    color: var(--danger);
+    font-size:13px;
+    margin-top:8px;
+    display:none;
+  }
+
+  /* Footer */
+  footer{
+    text-align:center;
+    padding: 30px 24px 40px;
+    color: var(--ink-dim);
+    font-size:13px;
+    border-top: 1px solid rgba(159,178,201,0.12);
+  }
+
+  /* ---------- SEAL / STAMP ---------- */
+  .seal{
+    position:absolute;
+    top: 120px;
+    right: 40px;
+    width: 108px;
+    height: 108px;
+    z-index: 3;
+    opacity: 0.9;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+  }
+  .seal .ring-text{
+    animation: spin 22s linear infinite;
+    transform-origin: 54px 54px;
+  }
+  @keyframes spin{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
+  @media (max-width: 720px){
+    .seal{ display:none; }
+  }
+
+  .form-section{ position:relative; }
+  .paper-tex{
+    position:absolute;
+    inset: 40px 0 0 0;
+    height: calc(100% - 40px);
+    background-image:
+      radial-gradient(rgba(159,178,201,0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9) 12%, rgba(0,0,0,0.9) 88%, transparent);
+            mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9) 12%, rgba(0,0,0,0.9) 88%, transparent);
+    pointer-events:none;
+    z-index:0;
+  }
+  .form-section > *{ position:relative; z-index:1; }
+
+  .card{ position:relative; }
+  .card::before{
+    content:"DOCUMENTAÇÃO EM DIA";
+    position:absolute;
+    top: 18px;
+    right: -46px;
+    background: var(--yellow);
+    color: var(--navy);
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 5px 50px;
+    transform: rotate(8deg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px 24px 70px;
+  }
+  .testi-head{
+    text-align:center;
+    margin-bottom: 34px;
+  }
+  .testi-head .tag{
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.12em;
+    color: var(--sky);
+    margin-bottom:8px;
+    display:block;
+  }
+  .testi-head h3{
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--white);
+    font-weight:700;
+  }
+  .testi-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .testi-card{
+    background: var(--navy-2);
+    border: 1px solid rgba(159,178,201,0.15);
+    border-radius: 14px;
+    padding: 22px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+  }
+  .testi-stars{ display:flex; gap:3px; }
+  .testi-quote{
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height:1.55;
+    flex:1;
+  }
+  .testi-author{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .testi-avatar{
+    width:36px; height:36px;
+    border-radius:50%;
+    background: var(--yellow);
+    color: var(--navy);
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .testi-name{ font-size:13.5px; font-weight:600; color: var(--ink); }
+  .testi-loc{ font-size:12px; color: var(--ink-dim); }
+  .testi-disclaimer{
+    text-align:center;
+    font-size:11.5px;
+    color: var(--ink-dim);
+    margin-top: 22px;
+    opacity:0.7;
+  }
+  @media (max-width: 720px){
+    .testi-grid{ grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px){
+    .step{ flex-direction:column; }
+    .pin-num{ display:none; }
+    .trust-inner{ flex-direction:column; gap:14px; }
+    .card::before{ font-size: 10px; right: -52px; top: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <svg class="pin-mark" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 2C24 2 3 23 3 49c0 36 47 69 47 69s47-33 47-69C97 23 76 2 50 2Z" fill="#F4C500"/>
+        <circle cx="50" cy="48" r="27" fill="#0B1626"/>
+        <path d="M32 55h4l3-9a5 5 0 0 1 4.7-3.3h12.6A5 5 0 0 1 61 45.7l3 9.3h4a3 3 0 0 1 3 3v6a2 2 0 0 1-2 2h-2.4a3.5 3.5 0 0 1-6.9 0H41.3a3.5 3.5 0 0 1-6.9 0H32a2 2 0 0 1-2-2v-6a3 3 0 0 1 2-2Z" fill="#F4C500"/>
+        <circle cx="38.5" cy="60.5" r="2.2" fill="#0B1626"/>
+        <circle cx="57.5" cy="60.5" r="2.2" fill="#0B1626"/>
+      </svg>
+      <div class="brand-name">ERICK AYALA <b>DESPACHANTE</b></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="eyebrow"><span class="dot"></span>REGULARIZAÇÃO JUNTO AO DETRAN</div>
+      <h1 class="headline">Documento <span class="accent">travado</span>?<br>A gente destrava.</h1>
+      <p class="sub">Transferência, licenciamento, regularização e baixa de veículo — resolvido por quem entende, sem enrolação e sem você ter que pisar no Detran.</p>
+      <div class="hero-cta">
+        <a href="#solicitar" class="btn-primary">
+          Contar meu caso agora
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0B1626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="hero-note">Leva menos de 1 minuto — você fala direto comigo no WhatsApp.</div>
+    </div>
+  </div>
+
+  <svg class="seal" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="54" cy="54" r="52" fill="rgba(11,22,38,0.55)" stroke="#F4C500" stroke-width="2"/>
+    <circle cx="54" cy="54" r="40" fill="none" stroke="#F4C500" stroke-width="1" stroke-dasharray="3 4"/>
+    <g class="ring-text">
+      <path id="sealCircle" d="M54,10 a44,44 0 1,1 -0.1,0" fill="none"/>
+      <text font-family="'Barlow Condensed', sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="#F4C500">
+        <textPath href="#sealCircle" startOffset="0%">• DETRAN • REGULARIZAÇÃO • TRANSFERÊNCIA •</textPath>
+      </text>
+    </g>
+    <path d="M40 48h4l3-8a4.4 4.4 0 0 1 4.1-2.9h5.8A4.4 4.4 0 0 1 61 40l3 8h4a2.6 2.6 0 0 1 2.6 2.6v5a1.8 1.8 0 0 1-1.8 1.8h-1.8a3 3 0 0 1-5.9 0H45.9a3 3 0 0 1-5.9 0H38a1.8 1.8 0 0 1-1.8-1.8v-5A2.6 2.6 0 0 1 38.8 48Z" fill="#F4C500"/>
+    <circle cx="45.5" cy="58" r="1.8" fill="#0B1626"/>
+    <circle cx="60.5" cy="58" r="1.8" fill="#0B1626"/>
+  </svg>
+
+  <div class="skyline">
+    <svg viewBox="0 0 1200 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1200" height="260" fill="none"/>
+      <g fill="#132540">
+        <rect x="0" y="150" width="60" height="110"/>
+        <rect x="70" y="120" width="40" height="140"/>
+        <rect x="120" y="170" width="70" height="90"/>
+        <rect x="200" y="100" width="50" height="160"/>
+        <rect x="260" y="140" width="35" height="120"/>
+        <rect x="305" y="90" width="45" height="170"/>
+        <rect x="360" y="160" width="60" height="100"/>
+        <rect x="430" y="130" width="38" height="130"/>
+        <rect x="480" y="105" width="55" height="155"/>
+        <rect x="545" y="150" width="42" height="110"/>
+        <rect x="600" y="115" width="48" height="145"/>
+        <rect x="660" y="165" width="65" height="95"/>
+        <rect x="735" y="95" width="40" height="165"/>
+        <rect x="785" y="140" width="55" height="120"/>
+        <rect x="850" y="120" width="36" height="140"/>
+        <rect x="895" y="160" width="60" height="100"/>
+        <rect x="965" y="100" width="46" height="160"/>
+        <rect x="1020" y="145" width="55" height="115"/>
+        <rect x="1085" y="120" width="38" height="140"/>
+        <rect x="1135" y="165" width="65" height="95"/>
+      </g>
+      <g fill="#0E1D31" opacity="0.9">
+        <rect x="30" y="180" width="20" height="80"/>
+        <rect x="150" y="200" width="18" height="60"/>
+        <rect x="330" y="190" width="20" height="70"/>
+        <rect x="500" y="185" width="20" height="75"/>
+        <rect x="680" y="195" width="18" height="65"/>
+        <rect x="900" y="190" width="20" height="70"/>
+        <rect x="1100" y="195" width="20" height="65"/>
+      </g>
+      <rect x="0" y="255" width="1200" height="5" fill="#0B1626"/>
+    </svg>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="1.5" stroke="#F4C500" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#F4C500" stroke-width="2" stroke-linecap="round"/></svg>
+      Processo dentro das normas do DETRAN
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#F4C500" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Orçamento antes de fechar qualquer coisa
+    </div>
+    <div class="trust-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#F4C500" stroke-width="2.2"/><path d="M4.5 20c1.4-3.6 4.2-5.6 7.5-5.6s6.1 2 7.5 5.6" stroke="#F4C500" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Atendimento humano do início ao fim
+    </div>
+  </div>
+</div>
+
+<section class="testimonials">
+  <div class="testi-head">
+    <span class="tag">QUEM JÁ RESOLVEU</span>
+    <h3>O que dizem depois de regularizar o documento</h3>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+      </div>
+      <div class="testi-quote">"Meu carro tava com o documento atrasado há mais de um ano e eu achava que ia ser um parto resolver. Mandei mensagem, expliquei a situação e em poucos dias já tava tudo certo."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">Marcos S.</div>
+          <div class="testi-loc">Salvador - BA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+      </div>
+      <div class="testi-quote">"O que eu mais gostei foi não precisar ir no Detran. Passei tudo por WhatsApp, ele me falou o valor antes de começar e não teve nenhuma surpresa depois."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">C</div>
+        <div>
+          <div class="testi-name">Camila R.</div>
+          <div class="testi-loc">Lauro de Freitas - BA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-stars">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4C500"><path d="M12 2l2.9 6.9L22 9.6l-5.4 4.9L18 22l-6-3.9L6 22l1.4-7.5L2 9.6l7.1-0.7L12 2Z"/></svg>
+      </div>
+      <div class="testi-quote">"Precisava transferir um carro que comprei usado e tava com medo de cair em roubada. Ele me explicou cada etapa e resolveu tudo rapidinho."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">J</div>
+        <div>
+          <div class="testi-name">João P.</div>
+          <div class="testi-loc">Feira de Santana - BA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-disclaimer">Depoimentos ilustrativos — substitua pelos relatos reais dos seus clientes antes de publicar.</div>
+</section>
+
+<section class="form-section" id="solicitar">
+  <div class="paper-tex"></div>
+  <div class="form-head">
+    <span class="tag">É RÁPIDO</span>
+    <h2>Me conta o que você precisa</h2>
+    <p>Responda 3 perguntas rápidas e eu já recebo tudo pronto no WhatsApp — sem você ter que explicar tudo de novo.</p>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="pin-num">
+        <svg viewBox="0 0 40 48" fill="none"><path d="M20 1C9.5 1 1 9 1 19c0 14 19 27 19 27s19-13 19-27C39 9 30.5 1 20 1Z" fill="#F4C500"/></svg>
+        <span>1</span>
+      </div>
+      <div class="step-body">
+        <label>Qual serviço você precisa?</label>
+        <div class="options" data-group="servico">
+          <button type="button" class="opt">Transferência de veículo</button>
+          <button type="button" class="opt">Documento atrasado / regularização</button>
+          <button type="button" class="opt">Licenciamento</button>
+          <button type="button" class="opt">Emissão de documento</button>
+          <button type="button" class="opt">Baixa de veículo</button>
+          <button type="button" class="opt">Outro / não sei ainda</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="pin-num">
+        <svg viewBox="0 0 40 48" fill="none"><path d="M20 1C9.5 1 1 9 1 19c0 14 19 27 19 27s19-13 19-27C39 9 30.5 1 20 1Z" fill="#F4C500"/></svg>
+        <span>2</span>
+      </div>
+      <div class="step-body">
+        <label>Qual a situação hoje?</label>
+        <div class="options" data-group="situacao">
+          <button type="button" class="opt">Veículo alienado / financiado</button>
+          <button type="button" class="opt">Tem multas pendentes</button>
+          <button type="button" class="opt">Está tudo certo, só preciso resolver</button>
+          <button type="button" class="opt">Não sei dizer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="pin-num">
+        <svg viewBox="0 0 40 48" fill="none"><path d="M20 1C9.5 1 1 9 1 19c0 14 19 27 19 27s19-13 19-27C39 9 30.5 1 20 1Z" fill="#F4C500"/></svg>
+        <span>3</span>
+      </div>
+      <div class="step-body">
+        <label>Prazo para resolver</label>
+        <div class="options" data-group="prazo">
+          <button type="button" class="opt">Urgente</button>
+          <button type="button" class="opt">Essa semana</button>
+          <button type="button" class="opt">Sem pressa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="pin-num">
+        <svg viewBox="0 0 40 48" fill="none"><path d="M20 1C9.5 1 1 9 1 19c0 14 19 27 19 27s19-13 19-27C39 9 30.5 1 20 1Z" fill="#F4C500"/></svg>
+        <span>4</span>
+      </div>
+      <div class="step-body">
+        <label>Seu nome</label>
+        <input type="text" id="nome" placeholder="Como você se chama?">
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button class="btn-submit" id="btnEnviar" disabled>
+        Enviar para o WhatsApp
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#0B1626"><path d="M12 2C6.48 2 2 6.28 2 11.53c0 1.98.63 3.82 1.72 5.35L2.5 21.5l4.83-1.27a10.3 10.3 0 0 0 4.67 1.13c5.52 0 10-4.28 10-9.53S17.52 2 12 2Z"/></svg>
+      </button>
+      <div class="error-msg" id="errMsg">Preenche as 4 perguntas antes de enviar :)</div>
+      <div class="submit-note">Você vai abrir uma conversa no WhatsApp já com seus dados preenchidos.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Erick Ayala — Despachante Documentalista · Atendimento direto, sem intermediários.
+</footer>
+
+<script>
+  const state = { servico: null, situacao: null, prazo: null };
+  const PHONE = "5575997034535";
+
+  document.querySelectorAll('.options').forEach(group => {
+    const key = group.dataset.group;
+    group.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state[key] = btn.textContent;
+        checkReady();
+      });
+    });
+  });
+
+  const nomeInput = document.getElementById('nome');
+  nomeInput.addEventListener('input', checkReady);
+
+  function checkReady(){
+    const ready = state.servico && state.situacao && state.prazo && nomeInput.value.trim().length > 1;
+    document.getElementById('btnEnviar').disabled = !ready;
+    document.getElementById('errMsg').style.display = 'none';
+  }
+
+  document.getElementById('btnEnviar').addEventListener('click', () => {
+    const ready = state.servico && state.situacao && state.prazo && nomeInput.value.trim().length > 1;
+    if(!ready){
+      document.getElementById('errMsg').style.display = 'block';
+      return;
+    }
+    const nome = nomeInput.value.trim();
+    const msg = `Olá! Meu nome é ${nome}. Vim pelo anúncio.%0A%0AServiço: ${encodeURIComponent(state.servico)}%0ASituação: ${encodeURIComponent(state.situacao)}%0APrazo: ${encodeURIComponent(state.prazo)}`;
+    const url = `https://wa.me/${PHONE}?text=${msg}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
